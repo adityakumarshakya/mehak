@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ek gentle feeling | tumhare liye</title>
+    
+    <!-- Google Fonts + Preconnect -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* style.css - pure desi vibe with gentle aesthetics */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #fce4ec 0%, #f3e5f5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: #1e1a2f;
+            scroll-behavior: smooth;
+        }
+
+        /* floating hearts and stars */
+        .bg-romance {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart, .floating-star {
+            position: absolute;
+            opacity: 0.5;
+            font-size: 1.2rem;
+            animation: floatUp 12s linear infinite;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(15deg);
+                opacity: 0;
+            }
+        }
+
+        /* main container */
+        .app {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* glassmorphism card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(18px);
+            border-radius: 42px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,240,0.6);
+            padding: 2rem 2rem 2rem 2rem;
+            transition: all 0.4s ease;
+            width: 100%;
+        }
+
+        /* loading screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff3f7;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease, visibility 0.8s;
+            backdrop-filter: blur(4px);
+        }
+
+        .loading-spinner {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 3px solid #fbcfe8;
+            border-top: 3px solid #c084fc;
+            animation: spin 1s cubic-bezier(0.6, 0.2, 0.4, 0.8) infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .loading-text {
+            font-weight: 400;
+            color: #7e5a9b;
+            letter-spacing: 1px;
+        }
+
+        .hidden-load {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* content panels */
+        .content-panel {
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .hidden-panel {
+            display: none;
+        }
+
+        .greeting {
+            font-size: 2rem;
+            font-weight: 500;
+            background: linear-gradient(135deg, #b16cea, #ff6b9d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .typewriter-text {
+            font-size: 1.25rem;
+            line-height: 1.5;
+            font-weight: 400;
+            margin: 1.2rem 0;
+            min-height: 110px;
+            color: #2f2b3a;
+        }
+
+        .continue-btn {
+            background: rgba(255,255,245,0.9);
+            border: 1px solid rgba(216, 180, 254, 0.6);
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #6b21a5;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+            margin-top: 1rem;
+        }
+
+        .continue-btn:hover {
+            background: #f3e8ff;
+            transform: scale(1.02);
+            border-color: #c084fc;
+            box-shadow: 0 12px 22px -12px rgba(157, 80, 187, 0.3);
+        }
+
+        .message-content {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: #23202e;
+            font-weight: 400;
+        }
+
+        .final-wholesome {
+            margin-top: 24px;
+            background: rgba(255,240,245,0.7);
+            border-radius: 32px;
+            padding: 16px 20px;
+            text-align: center;
+            font-style: italic;
+            border-left: 4px solid #eba2c6;
+        }
+
+        .glowing-respect-btn {
+            background: linear-gradient(95deg, #f3d9ff, #ffe4f0);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #4a2e6e;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 8px #f0b3e0, 0 4px 12px rgba(0,0,0,0.05);
+            margin: 28px auto 12px;
+            width: fit-content;
+            backdrop-filter: blur(2px);
+        }
+
+        .glowing-respect-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 18px #f1a8d0, 0 8px 20px rgba(0,0,0,0.1);
+            background: linear-gradient(95deg, #f0d0ff, #ffd9ee);
+        }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(255, 248, 250, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 50px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 50;
+            font-size: 0.85rem;
+            border: 1px solid #fff0fa;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            color: #7c3a5e;
+        }
+
+        .music-toggle i {
+            font-size: 1.2rem;
+        }
+
+        .music-toggle:hover {
+            background: white;
+        }
+
+        @media (max-width: 550px) {
+            .glass-card {
+                padding: 1.5rem;
+            }
+            .typewriter-text {
+                font-size: 1rem;
+            }
+            .greeting {
+                font-size: 1.6rem;
+            }
+        }
+
+        button {
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+
+        .fade-up {
+            animation: fadeUp 0.8s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-romance" id="bgCanvas"></div>
+<div class="loading-screen" id="loadingScreen">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">thoda sa pyaara lamha...</div>
+</div>
+
+<div class="app" id="appMain">
+    <div class="glass-card" id="mainCard">
+        <!-- INTRO SECTION (hinglish me, no week reference) -->
+        <div id="introPanel" class="intro-section content-panel">
+            <div class="greeting">hey,<br>kuch kehna hai tumse dil se</div>
+            <div class="typewriter-text" id="typingIntro"></div>
+            <button class="continue-btn" id="continueBtn">
+                Aage badhein <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- MAIN MESSAGE SECTION (hinglish emotional & respectful, "hafta" hata diya) -->
+        <div id="messagePanel" class="main-message-section content-panel hidden-panel">
+            <div id="messageWrapper" style="opacity:0; transform: translateY(12px); transition: all 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);">
+                <div class="message-content" id="dynamicMessage"></div>
+                <div class="final-wholesome" id="wholesomeFooter" style="display: none;">
+                    <i class="fas fa-heart" style="color:#e879b9; margin-right: 6px;"></i> Koi pressure nahi, koi awkwardness nahi. Bas thoda sa sachcha pan ❤️
+                </div>
+                <div style="display: flex; justify-content: center;">
+                    <button id="respectBtn" class="glowing-respect-btn" style="display: none;">
+                        Tumhara jawab mera respect kabhi nahi badlega ✨
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="music-toggle" id="musicToggleBtn">
+    <i class="fas fa-music" id="musicIcon"></i> <span id="musicStatus">Music on</span>
+</div>
+
+<script>
+    // JavaScript (script.js) - sab kuch hinglish vibe ke saath, removed "hafta" words
+    // ---------- Background floating hearts and stars ----------
+    function createFloatingElements() {
+        const container = document.getElementById('bgCanvas');
+        if(!container) return;
+        const icons = ['❤️', '✨', '⭐', '🌸', '🌙', '💫'];
+        for(let i = 0; i < 70; i++) {
+            const el = document.createElement('div');
+            const isHeart = Math.random() > 0.6;
+            el.className = isHeart ? 'floating-heart' : 'floating-star';
+            el.innerHTML = isHeart ? (Math.random() > 0.5 ? '❤️' : '💖') : (Math.random() > 0.5 ? '✨' : '⭐');
+            el.style.left = Math.random() * 100 + '%';
+            el.style.fontSize = (Math.random() * 1 + 0.7) + 'rem';
+            el.style.animationDuration = 8 + Math.random() * 15 + 's';
+            el.style.animationDelay = Math.random() * 15 + 's';
+            el.style.opacity = 0.2 + Math.random() * 0.5;
+            container.appendChild(el);
+        }
+    }
+    createFloatingElements();
+    
+    // ---------- Loading screen ke baad typewriter start ----------
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const loader = document.getElementById('loadingScreen');
+            if(loader) {
+                loader.classList.add('hidden-load');
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 800);
+            }
+            startTypingAnimation();
+        }, 400);
+    });
+    
+    // Intro Hindi-English mix (hinglish) warm and gentle - no time duration mentioned
+    const introText = `Kabhi kabhi normal din ke beech mein, koi aise milta hai jaise ... jaise subah ki pehli dhoop ho. Bilkul loud nahi, bas ek gentle sa ehsas. Aur main bas ye kehna chahta hoon ki tumne mere dil mein ek alag si roshni bhar di. ✨`;
+    
+    let typedIndex = 0;
+    const typingElement = document.getElementById('typingIntro');
+    
+    function startTypingAnimation() {
+        if(typingElement) {
+            typingElement.innerHTML = '';
+            typedIndex = 0;
+            typeNextChar();
+        }
+    }
+    
+    function typeNextChar() {
+        if(typedIndex < introText.length) {
+            typingElement.innerHTML += introText.charAt(typedIndex);
+            typedIndex++;
+            setTimeout(typeNextChar, 35);
+        }
+    }
+    
+    // main heartfelt message in pure Hinglish - "hafta" wala part complete hataya, emotional & respectful
+    const mainMessageHinglish = `
+        <p style="margin-bottom: 1rem;">Sach kahun toh, pata nahi ye sahi waqt hai ya nahi...</p>
+        <p style="margin-bottom: 1rem;">Lekin jab pehli baar tumse baat hui, mujhe laga ki tum kuch <strong style="font-weight: 500; color:#a855f7;">alag ho</strong>.<br>
+        Tumse baat karke accha lagta hai, seriously. Tumhari vibe bohot peaceful hai, sweet ho tum.</p>
+        <p style="margin-bottom: 1rem;">Haan, shayad ye thoda sudden lage, isliye sorry agar kuch unexpected feel ho raha ho. But main chahta hoon ki main dil ki baat keh doon.</p>
+        <p style="margin-bottom: 1rem;">Toh haan... <span style="background: linear-gradient(120deg, #f9d6e0, #f2d9ff); padding: 0 6px; border-radius: 20px;">mujhe tum pasand ho</span>.<br>
+        Bas itna sa. Koi demand nahi, koi force nahi. Main bas honest rehna chahta hoon apne feelings ke baare mein.</p>
+        <p style="margin-bottom: 1rem;">Agar tumhe bhi waisa feel ho toh bohot accha. Agar nahi bhi, toh bilkul okay hai.<br>
+        Seriously, main waisa hi tumhara respect karunga, aur dosti bhi continue rakhunga kyunki tum ek accha insaan ho. 💫</p>
+    `;
+    
+    // Continue button logic smooth transition
+    const continueBtn = document.getElementById('continueBtn');
+    const introPanel = document.getElementById('introPanel');
+    const messagePanel = document.getElementById('messagePanel');
+    const messageWrapperDiv = document.getElementById('messageWrapper');
+    const dynamicMsgContainer = document.getElementById('dynamicMessage');
+    const wholesomeFooter = document.getElementById('wholesomeFooter');
+    const respectBtn = document.getElementById('respectBtn');
+    
+    let messageRevealed = false;
+    
+    continueBtn.addEventListener('click', () => {
+        if(messageRevealed) return;
+        introPanel.style.opacity = '0';
+        introPanel.style.transform = 'translateY(-12px)';
+        setTimeout(() => {
+            introPanel.classList.add('hidden-panel');
+            messagePanel.classList.remove('hidden-panel');
+            setTimeout(() => {
+                if(dynamicMsgContainer) {
+                    dynamicMsgContainer.innerHTML = mainMessageHinglish;
+                    messageWrapperDiv.style.opacity = '1';
+                    messageWrapperDiv.style.transform = 'translateY(0px)';
+                    setTimeout(() => {
+                        wholesomeFooter.style.display = 'flex';
+                        wholesomeFooter.style.justifyContent = 'center';
+                        wholesomeFooter.style.alignItems = 'center';
+                        wholesomeFooter.style.gap = '8px';
+                        wholesomeFooter.classList.add('fade-up');
+                        respectBtn.style.display = 'flex';
+                        respectBtn.style.margin = '28px auto 12px auto';
+                        respectBtn.classList.add('fade-up');
+                        setTimeout(() => {
+                            createMiniConfettiHeart();
+                        }, 200);
+                    }, 400);
+                }
+            }, 100);
+        }, 280);
+        messageRevealed = true;
+        
+        setTimeout(() => {
+            document.getElementById('mainCard')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 500);
+    });
+    
+    // cute mini heart burst for extra vibes
+    function createMiniConfettiHeart() {
+        const container = document.body;
+        for(let i=0; i<18; i++) {
+            const heartSpan = document.createElement('div');
+            heartSpan.innerHTML = '❤️';
+            heartSpan.style.position = 'fixed';
+            heartSpan.style.pointerEvents = 'none';
+            heartSpan.style.left = (window.innerWidth/2 - 40 + (Math.random() * 100 - 50)) + 'px';
+            heartSpan.style.top = (window.innerHeight - 80) + 'px';
+            heartSpan.style.fontSize = (Math.random() * 16 + 12) + 'px';
+            heartSpan.style.opacity = '0.8';
+            heartSpan.style.zIndex = '999';
+            heartSpan.style.transition = 'all 1.2s ease-out';
+            heartSpan.style.transform = 'scale(0.5)';
+            document.body.appendChild(heartSpan);
+            requestAnimationFrame(() => {
+                heartSpan.style.transform = `translateY(${-100 - Math.random() * 150}px) translateX(${Math.random() * 60 - 30}px) rotate(${Math.random() * 40 - 20}deg)`;
+                heartSpan.style.opacity = '0';
+            });
+            setTimeout(() => heartSpan.remove(), 1300);
+        }
+    }
+    
+    // Respect button : sweet confirmation with flowers & without pressure
+    respectBtn.addEventListener('click', () => {
+        const gentleNote = document.createElement('div');
+        gentleNote.innerText = '✦ tumhara sukoon sabse zyada matter karta hai ✦';
+        gentleNote.style.position = 'fixed';
+        gentleNote.style.bottom = '30%';
+        gentleNote.style.left = '50%';
+        gentleNote.style.transform = 'translateX(-50%)';
+        gentleNote.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
+        gentleNote.style.backdropFilter = 'blur(20px)';
+        gentleNote.style.padding = '12px 24px';
+        gentleNote.style.borderRadius = '60px';
+        gentleNote.style.fontWeight = '500';
+        gentleNote.style.color = '#9c6bbe';
+        gentleNote.style.zIndex = '1000';
+        gentleNote.style.fontSize = '0.95rem';
+        gentleNote.style.boxShadow = '0 6px 20px rgba(0,0,0,0.05)';
+        gentleNote.style.border = '1px solid #f0cfef';
+        gentleNote.style.letterSpacing = '0.3px';
+        document.body.appendChild(gentleNote);
+        setTimeout(() => {
+            gentleNote.style.opacity = '0';
+            setTimeout(() => gentleNote.remove(), 800);
+        }, 2300);
+        // floating 🌸 petals effect
+        for(let i=0;i<12;i++) {
+            const flowerFly = document.createElement('div');
+            flowerFly.innerHTML = '🌸';
+            flowerFly.style.position = 'fixed';
+            flowerFly.style.left = Math.random() * window.innerWidth + 'px';
+            flowerFly.style.bottom = '20px';
+            flowerFly.style.fontSize = '18px';
+            flowerFly.style.opacity = '0.7';
+            flowerFly.style.pointerEvents = 'none';
+            flowerFly.style.transition = 'all 1.5s ease-out';
+            document.body.appendChild(flowerFly);
+            requestAnimationFrame(() => {
+                flowerFly.style.transform = `translateY(-${200 + Math.random() * 200}px) translateX(${Math.random() * 80 - 40}px)`;
+                flowerFly.style.opacity = '0';
+            });
+            setTimeout(() => flowerFly.remove(), 1600);
+        }
+    });
+    
+    // ---------- Background music: Web Audio based gentle romantic sine waves (pure and offline) with toggle ----------
+    let audioCtx = null;
+    let isMusicOn = false;
+    let gainNode = null;
+    let musicLoopTimer = null;
+    
+    const musicBtn = document.getElementById('musicToggleBtn');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicStatusSpan = document.getElementById('musicStatus');
+    
+    function initAudio() {
+        if(audioCtx) return;
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        gainNode = audioCtx.createGain();
+        gainNode.gain.value = 0.18;
+        gainNode.connect(audioCtx.destination);
+    }
+    
+    function playSoftMelody() {
+        if(!audioCtx || !isMusicOn) return;
+        const now = audioCtx.currentTime;
+        // create a gentle chord-like sequence using two oscillators for softness
+        const osc1 = audioCtx.createOscillator();
+        const gainOsc1 = audioCtx.createGain();
+        osc1.type = 'sine';
+        // romantic frequencies: 440Hz (A4) and 523.25 (C#) gentle fifth-ish
+        const freqChoices = [440, 523.25, 659.25];
+        const freq = freqChoices[Math.floor(Math.random() * freqChoices.length)];
+        osc1.frequency.value = freq;
+        gainOsc1.gain.value = 0.055;
+        gainOsc1.connect(gainNode);
+        osc1.connect(gainOsc1);
+        osc1.start();
+        
+        const osc2 = audioCtx.createOscillator();
+        const gainOsc2 = audioCtx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.value = freq * 1.25;
+        gainOsc2.gain.value = 0.035;
+        gainOsc2.connect(gainNode);
+        osc2.connect(gainOsc2);
+        osc2.start();
+        
+        // slowly fade out
+        gainOsc1.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+        gainOsc2.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+        osc1.stop(now + 2.3);
+        osc2.stop(now + 2.3);
+        
+        setTimeout(() => {
+            if(isMusicOn) playSoftMelody();
+        }, 3000);
+    }
+    
+    function startMusic() {
+        if(!audioCtx) {
+            initAudio();
+        }
+        if(audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+        isMusicOn = true;
+        if(gainNode) gainNode.gain.value = 0.18;
+        if(musicLoopTimer) clearInterval(musicLoopTimer);
+        playSoftMelody();
+        musicLoopTimer = setInterval(() => {
+            if(isMusicOn && audioCtx && audioCtx.state === 'running') playSoftMelody();
+        }, 3300);
+    }
+    
+    function stopMusic() {
+        isMusicOn = false;
+        if(musicLoopTimer) {
+            clearInterval(musicLoopTimer);
+            musicLoopTimer = null;
+        }
+        if(gainNode) gainNode.gain.value = 0;
+    }
+    
+    musicBtn.addEventListener('click', async () => {
+        if(!audioCtx) {
+            initAudio();
+        }
+        if(audioCtx && audioCtx.state === 'suspended') {
+            await audioCtx.resume();
+        }
+        if(!isMusicOn) {
+            startMusic();
+            musicIcon.className = 'fas fa-music';
+            musicStatusSpan.innerText = 'Music on';
+        } else {
+            stopMusic();
+            musicIcon.className = 'fas fa-volume-mute';
+            musicStatusSpan.innerText = 'Music off';
+        }
+    });
+    
+    // first user tap to enable audio context if needed (autoplay policy ke liye)
+    document.body.addEventListener('click', function initMusicOnFirstAny() {
+        if(audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+    }, { once: true });
+    
+    // Extra: final touch for mobile compatibility & gentle scroll
+    window.addEventListener('resize', () => {});
+    console.log("Hinglish love message with no time reference — just respect and gentle feeling");
+</script>
+</body>
+</html>
