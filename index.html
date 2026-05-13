@@ -2,621 +2,628 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>ek gentle feeling | tumhare liye</title>
-    
-    <!-- Google Fonts + Preconnect -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Kajal - A Love Confession ❤️</title>
+    <!-- Google Fonts for premium look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
+    <!-- GSAP & Framer Motion like (GSAP for smooth animations) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
     <style>
-        /* style.css - pure desi vibe with gentle aesthetics */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            cursor: none;
         }
 
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(145deg, #fce4ec 0%, #f3e5f5 100%);
-            min-height: 100vh;
+            background: radial-gradient(circle at 10% 20%, #0a0a2a, #1a001a, #0e0114);
+            color: #fff;
             overflow-x: hidden;
-            position: relative;
-            color: #1e1a2f;
             scroll-behavior: smooth;
         }
 
-        /* floating hearts and stars */
-        .bg-romance {
+        /* Custom Cursor Glow Effect */
+        .cursor-glow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,105,180,0.8), rgba(255,20,147,0.2));
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
             pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
+            z-index: 9999;
+            mix-blend-mode: screen;
+            filter: blur(4px);
+            transition: transform 0.08s linear;
+            transform: translate(-50%, -50%);
         }
 
-        .floating-heart, .floating-star {
-            position: absolute;
-            opacity: 0.5;
-            font-size: 1.2rem;
-            animation: floatUp 12s linear infinite;
+        /* Floating Hearts Animation */
+        .floating-heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 1.5rem;
+            opacity: 0.7;
+            animation: floatUp 6s linear forwards;
+            z-index: 1;
             pointer-events: none;
-            user-select: none;
         }
 
         @keyframes floatUp {
             0% {
-                transform: translateY(100vh) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.5;
-            }
-            90% {
-                opacity: 0.4;
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
             }
             100% {
-                transform: translateY(-20vh) rotate(15deg);
+                transform: translateY(-100vh) rotate(20deg);
                 opacity: 0;
             }
         }
 
-        /* main container */
-        .app {
-            position: relative;
-            z-index: 2;
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 1.5rem;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* glassmorphism card */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(18px);
-            border-radius: 42px;
-            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0,0,0,0.05);
-            border: 1px solid rgba(255,255,240,0.6);
-            padding: 2rem 2rem 2rem 2rem;
-            transition: all 0.4s ease;
-            width: 100%;
-        }
-
-        /* loading screen */
-        .loading-screen {
+        /* Loader */
+        .loader {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: #fff3f7;
-            z-index: 1000;
+            background: #0a0a2a;
             display: flex;
             justify-content: center;
             align-items: center;
+            z-index: 10000;
+            transition: opacity 1s ease, visibility 1s ease;
             flex-direction: column;
-            transition: opacity 0.8s ease, visibility 0.8s;
-            backdrop-filter: blur(4px);
+            gap: 20px;
         }
 
-        .loading-spinner {
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
-            border: 3px solid #fbcfe8;
-            border-top: 3px solid #c084fc;
-            animation: spin 1s cubic-bezier(0.6, 0.2, 0.4, 0.8) infinite;
-            margin-bottom: 20px;
-        }
-
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        .loading-text {
-            font-weight: 400;
-            color: #7e5a9b;
-            letter-spacing: 1px;
-        }
-
-        .hidden-load {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        /* content panels */
-        .content-panel {
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .hidden-panel {
-            display: none;
-        }
-
-        .greeting {
-            font-size: 2rem;
-            font-weight: 500;
-            background: linear-gradient(135deg, #b16cea, #ff6b9d);
+        .loader p {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #ff99cc, #ff66b2);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            margin-bottom: 1rem;
+            font-weight: bold;
         }
 
-        .typewriter-text {
-            font-size: 1.25rem;
-            line-height: 1.5;
-            font-weight: 400;
-            margin: 1.2rem 0;
-            min-height: 110px;
-            color: #2f2b3a;
+        .heart-loader {
+            width: 70px;
+            height: 70px;
+            background: #ff3366;
+            clip-path: path("M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5 2,5.41 4.42,3 7.5,3c1.74,0 3.41.81 4.5,2.08C13.09,3.81 14.76,3 16.5,3 19.58,3 22,5.41 22,8.5c0,3.77-3.4,6.86-8.55,11.54L12,21.35Z");
+            animation: pulseBeat 1.2s infinite;
         }
 
-        .continue-btn {
-            background: rgba(255,255,245,0.9);
-            border: 1px solid rgba(216, 180, 254, 0.6);
-            padding: 12px 28px;
-            border-radius: 60px;
-            font-weight: 600;
-            font-size: 1rem;
-            color: #6b21a5;
-            cursor: pointer;
-            transition: all 0.25s;
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            backdrop-filter: blur(4px);
-            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
-            margin-top: 1rem;
+        @keyframes pulseBeat {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; background: #ff6699; }
         }
 
-        .continue-btn:hover {
-            background: #f3e8ff;
-            transform: scale(1.02);
-            border-color: #c084fc;
-            box-shadow: 0 12px 22px -12px rgba(157, 80, 187, 0.3);
-        }
-
-        .message-content {
-            font-size: 1.05rem;
-            line-height: 1.65;
-            color: #23202e;
-            font-weight: 400;
-        }
-
-        .final-wholesome {
-            margin-top: 24px;
-            background: rgba(255,240,245,0.7);
-            border-radius: 32px;
-            padding: 16px 20px;
-            text-align: center;
-            font-style: italic;
-            border-left: 4px solid #eba2c6;
-        }
-
-        .glowing-respect-btn {
-            background: linear-gradient(95deg, #f3d9ff, #ffe4f0);
-            border: none;
-            padding: 14px 28px;
-            border-radius: 60px;
-            font-weight: 600;
-            font-size: 1rem;
-            color: #4a2e6e;
-            cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 0 0 8px #f0b3e0, 0 4px 12px rgba(0,0,0,0.05);
-            margin: 28px auto 12px;
-            width: fit-content;
-            backdrop-filter: blur(2px);
-        }
-
-        .glowing-respect-btn:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 18px #f1a8d0, 0 8px 20px rgba(0,0,0,0.1);
-            background: linear-gradient(95deg, #f0d0ff, #ffd9ee);
-        }
-
-        .music-toggle {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background: rgba(255, 248, 250, 0.85);
-            backdrop-filter: blur(12px);
-            border-radius: 50px;
-            padding: 10px 18px;
+        /* Sections */
+        section {
+            min-height: 100vh;
             display: flex;
+            flex-direction: column;
+            justify-content: center;
             align-items: center;
-            gap: 12px;
-            z-index: 50;
-            font-size: 0.85rem;
-            border: 1px solid #fff0fa;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 105, 180, 0.3);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .neon-text {
+            text-shadow: 0 0 8px #ff69b4, 0 0 20px #ff1493, 0 0 30px #ff69b4;
+        }
+
+        .btn-glow {
+            background: linear-gradient(45deg, #ff4d6d, #ff1e56);
+            border: none;
+            padding: 14px 38px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 60px;
+            color: white;
+            box-shadow: 0 0 15px #ff4d6d;
+            transition: 0.2s;
             cursor: pointer;
-            transition: all 0.2s;
+            font-family: inherit;
+            letter-spacing: 1px;
+        }
+
+        .btn-glow:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 28px #ff1e56;
+        }
+
+        .timeline-card {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            width: 280px;
+            text-align: center;
+            border-left: 5px solid #ff69b4;
+            transition: all 0.3s;
+        }
+
+        .quote-slider {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 1rem;
+            max-width: 90vw;
+        }
+
+        .quote-card {
+            min-width: 260px;
+            background: rgba(255,192,203,0.15);
+            backdrop-filter: blur(16px);
+            border-radius: 2rem;
+            padding: 2rem;
+            text-align: center;
+            scroll-snap-align: center;
+            border: 1px solid rgba(255,105,180,0.5);
+            font-style: italic;
             font-weight: 500;
-            color: #7c3a5e;
-        }
-
-        .music-toggle i {
-            font-size: 1.2rem;
-        }
-
-        .music-toggle:hover {
-            background: white;
-        }
-
-        @media (max-width: 550px) {
-            .glass-card {
-                padding: 1.5rem;
-            }
-            .typewriter-text {
-                font-size: 1rem;
-            }
-            .greeting {
-                font-size: 1.6rem;
-            }
         }
 
         button {
             background: none;
             border: none;
-            font-family: inherit;
         }
 
-        .fade-up {
-            animation: fadeUp 0.8s ease-out;
+        .heartbeat {
+            animation: heartbeat 1.3s infinite;
         }
 
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
+        @keyframes heartbeat {
+            0% { transform: scale(1); text-shadow: 0 0 5px pink; }
+            50% { transform: scale(1.08); text-shadow: 0 0 25px #ff3366; }
+            100% { transform: scale(1); }
+        }
+
+        .hidden-confession {
+            display: none;
+        }
+
+        .show-confession {
+            display: block;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 99;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 12px 18px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            border: 1px solid #ff69b4;
+            color: #ffb6c1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-cards {
+                flex-direction: column;
+                align-items: center;
             }
-            to {
-                opacity: 1;
-                transform: translateY(0);
+            h1 {
+                font-size: 2rem;
             }
+        }
+
+        .timeline-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .final-buttons {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .yes-btn {
+            background: #ff4d6d;
+            box-shadow: 0 0 20px #ff4d6d;
         }
     </style>
 </head>
 <body>
 
-<div class="bg-romance" id="bgCanvas"></div>
-<div class="loading-screen" id="loadingScreen">
-    <div class="loading-spinner"></div>
-    <div class="loading-text">thoda sa pyaara lamha...</div>
+<div class="loader" id="loader">
+    <div class="heart-loader"></div>
+    <p>✨ Loading pyaar ka magic ✨</p>
 </div>
 
-<div class="app" id="appMain">
-    <div class="glass-card" id="mainCard">
-        <!-- INTRO SECTION (hinglish me, no week reference) -->
-        <div id="introPanel" class="intro-section content-panel">
-            <div class="greeting">hey,<br>kuch kehna hai tumse dil se</div>
-            <div class="typewriter-text" id="typingIntro"></div>
-            <button class="continue-btn" id="continueBtn">
-                Aage badhein <i class="fas fa-arrow-right"></i>
-            </button>
-        </div>
-
-        <!-- MAIN MESSAGE SECTION (hinglish emotional & respectful, "hafta" hata diya) -->
-        <div id="messagePanel" class="main-message-section content-panel hidden-panel">
-            <div id="messageWrapper" style="opacity:0; transform: translateY(12px); transition: all 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);">
-                <div class="message-content" id="dynamicMessage"></div>
-                <div class="final-wholesome" id="wholesomeFooter" style="display: none;">
-                    <i class="fas fa-heart" style="color:#e879b9; margin-right: 6px;"></i> Koi pressure nahi, koi awkwardness nahi. Bas thoda sa sachcha pan ❤️
-                </div>
-                <div style="display: flex; justify-content: center;">
-                    <button id="respectBtn" class="glowing-respect-btn" style="display: none;">
-                        Tumhara jawab mera respect kabhi nahi badlega ✨
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
+<div class="cursor-glow" id="cursorGlow"></div>
 <div class="music-toggle" id="musicToggleBtn">
-    <i class="fas fa-music" id="musicIcon"></i> <span id="musicStatus">Music on</span>
+    <i class="fas fa-music"></i> <span id="musicStatus">Play</span>
 </div>
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Hero Section -->
+<section id="hero">
+    <div class="glass-card" style="text-align: center; max-width: 800px;">
+        <h1 class="neon-text" style="font-size: 2.8rem; margin-bottom: 1rem;">Kajal… Mujhe Tumse Kuch Kehna Hai ❤️</h1>
+        <p style="font-size: 1.3rem; margin-bottom: 2rem;">Jab se tum meri life me aayi ho, tab se sab kuch thoda zyada beautiful lagne laga hai…</p>
+        <button class="btn-glow" id="revealBtn">Click Karo Kajal ❤️</button>
+    </div>
+</section>
+
+<!-- Love Confession Section (Initially Hidden) -->
+<section id="confessionSection" style="min-height: auto; display: none;">
+    <div class="glass-card" id="confessionCard" style="max-width: 700px; text-align: center;">
+        <div id="typingText" style="font-size: 1.4rem; line-height: 1.6; margin-bottom: 1rem;"></div>
+        <div id="bigLoveText" style="font-size: 3rem; font-weight: bold; margin-top: 20px; display: none;" class="neon-text heartbeat">I Love You Kajal 💖</div>
+    </div>
+</section>
+
+<!-- Memory Timeline Section -->
+<section id="timeline">
+    <h2 style="font-size: 2.5rem; margin-bottom: 2rem; text-align: center;">✨ Humari Yaadein ✨</h2>
+    <div class="timeline-cards">
+        <div class="timeline-card"><i class="fas fa-comment-dots" style="font-size: 2rem; color:#ff69b4;"></i><h3>Hamari Pehli Baat ✨</h3><p>Wo din jab tumne pehli baar "hi" kaha tha… dil mein kuch hua tha ❤️</p></div>
+        <div class="timeline-card"><i class="fas fa-smile-wink" style="font-size: 2rem; color:#ffb347;"></i><h3>Tumhari Cute Smile 😊</h3><p>Tum jo haste ho, jaise sitaron ki barsaat ho 💫</p></div>
+        <div class="timeline-card"><i class="fas fa-heart" style="font-size: 2rem; color:#ff3366;"></i><h3>Wo Special Moments 💭</h3><p>Har choti baat, har raat, tumne sab kuch special bana diya.</p></div>
+        <div class="timeline-card"><i class="fas fa-infinity" style="font-size: 2rem; color:#ff99cc;"></i><h3>Tumhare Saath Har Moment Perfect ❤️</h3><p>Perfect nahi, but usse bhi zyada.</p></div>
+    </div>
+</section>
+
+<!-- Romantic Quotes Slider -->
+<section id="quotes">
+    <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">❤️ Tumhare Liye ❤️</h2>
+    <div class="quote-slider" id="quoteSlider">
+        <div class="quote-card">“Tumhari smile meri weakness hai ❤️”</div>
+        <div class="quote-card">“Tumhare bina sab incomplete lagta hai…”</div>
+        <div class="quote-card">“Pata nahi pyaar hai ya nahi… bas tumhari aadat si ho gayi hai 💖”</div>
+        <div class="quote-card">“Tum ho toh main hoon, warna main adhoora 💫”</div>
+        <div class="quote-card">“Har subah tumhari yaad ke saath khoobsurat hai 🌸”</div>
+    </div>
+</section>
+
+<!-- Final Proposal Section -->
+<section id="proposal">
+    <div class="glass-card" style="text-align: center;">
+        <h2 style="font-size: 2.2rem; margin-bottom: 1rem;">Kajal… Kya Tum Hamesha Meri Rahogi? ❤️</h2>
+        <div class="final-buttons">
+            <button class="btn-glow yes-btn" id="yesBtn">Haan ❤️</button>
+            <button class="btn-glow yes-btn" id="obviouslyBtn">Obviously Haan 💖</button>
+        </div>
+        <div id="proposalMessage" style="margin-top: 2rem; font-size: 1.6rem; font-weight: bold; display: none;"></div>
+    </div>
+</section>
+
+<footer>
+    Made With Endless Love For Kajal ❤️
+</footer>
 
 <script>
-    // JavaScript (script.js) - sab kuch hinglish vibe ke saath, removed "hafta" words
-    // ---------- Background floating hearts and stars ----------
-    function createFloatingElements() {
-        const container = document.getElementById('bgCanvas');
-        if(!container) return;
-        const icons = ['❤️', '✨', '⭐', '🌸', '🌙', '💫'];
-        for(let i = 0; i < 70; i++) {
-            const el = document.createElement('div');
-            const isHeart = Math.random() > 0.6;
-            el.className = isHeart ? 'floating-heart' : 'floating-star';
-            el.innerHTML = isHeart ? (Math.random() > 0.5 ? '❤️' : '💖') : (Math.random() > 0.5 ? '✨' : '⭐');
-            el.style.left = Math.random() * 100 + '%';
-            el.style.fontSize = (Math.random() * 1 + 0.7) + 'rem';
-            el.style.animationDuration = 8 + Math.random() * 15 + 's';
-            el.style.animationDelay = Math.random() * 15 + 's';
-            el.style.opacity = 0.2 + Math.random() * 0.5;
-            container.appendChild(el);
-        }
-    }
-    createFloatingElements();
-    
-    // ---------- Loading screen ke baad typewriter start ----------
+    // Remove Loader after page fully loaded
     window.addEventListener('load', () => {
-        setTimeout(() => {
-            const loader = document.getElementById('loadingScreen');
-            if(loader) {
-                loader.classList.add('hidden-load');
-                setTimeout(() => {
-                    loader.style.display = 'none';
-                }, 800);
-            }
-            startTypingAnimation();
-        }, 400);
+        const loader = document.getElementById('loader');
+        gsap.to(loader, { opacity: 0, duration: 0.8, onComplete: () => {
+            loader.style.visibility = 'hidden';
+            loader.style.display = 'none';
+        }});
+        startFloatingHearts();
+        startAutoSlider();
     });
-    
-    // Intro Hindi-English mix (hinglish) warm and gentle - no time duration mentioned
-    const introText = `Kabhi kabhi normal din ke beech mein, koi aise milta hai jaise ... jaise subah ki pehli dhoop ho. Bilkul loud nahi, bas ek gentle sa ehsas. Aur main bas ye kehna chahta hoon ki tumne mere dil mein ek alag si roshni bhar di. ✨`;
-    
-    let typedIndex = 0;
-    const typingElement = document.getElementById('typingIntro');
-    
-    function startTypingAnimation() {
-        if(typingElement) {
-            typingElement.innerHTML = '';
-            typedIndex = 0;
-            typeNextChar();
-        }
-    }
-    
-    function typeNextChar() {
-        if(typedIndex < introText.length) {
-            typingElement.innerHTML += introText.charAt(typedIndex);
-            typedIndex++;
-            setTimeout(typeNextChar, 35);
-        }
-    }
-    
-    // main heartfelt message in pure Hinglish - "hafta" wala part complete hataya, emotional & respectful
-    const mainMessageHinglish = `
-        <p style="margin-bottom: 1rem;">Sach kahun toh, pata nahi ye sahi waqt hai ya nahi...</p>
-        <p style="margin-bottom: 1rem;">Lekin jab pehli baar tumse baat hui, mujhe laga ki tum kuch <strong style="font-weight: 500; color:#a855f7;">alag ho</strong>.<br>
-        Tumse baat karke accha lagta hai, seriously. Tumhari vibe bohot peaceful hai, sweet ho tum.</p>
-        <p style="margin-bottom: 1rem;">Haan, shayad ye thoda sudden lage, isliye sorry agar kuch unexpected feel ho raha ho. But main chahta hoon ki main dil ki baat keh doon.</p>
-        <p style="margin-bottom: 1rem;">Toh haan... <span style="background: linear-gradient(120deg, #f9d6e0, #f2d9ff); padding: 0 6px; border-radius: 20px;">mujhe tum pasand ho</span>.<br>
-        Bas itna sa. Koi demand nahi, koi force nahi. Main bas honest rehna chahta hoon apne feelings ke baare mein.</p>
-        <p style="margin-bottom: 1rem;">Agar tumhe bhi waisa feel ho toh bohot accha. Agar nahi bhi, toh bilkul okay hai.<br>
-        Seriously, main waisa hi tumhara respect karunga, aur dosti bhi continue rakhunga kyunki tum ek accha insaan ho. 💫</p>
-    `;
-    
-    // Continue button logic smooth transition
-    const continueBtn = document.getElementById('continueBtn');
-    const introPanel = document.getElementById('introPanel');
-    const messagePanel = document.getElementById('messagePanel');
-    const messageWrapperDiv = document.getElementById('messageWrapper');
-    const dynamicMsgContainer = document.getElementById('dynamicMessage');
-    const wholesomeFooter = document.getElementById('wholesomeFooter');
-    const respectBtn = document.getElementById('respectBtn');
-    
-    let messageRevealed = false;
-    
-    continueBtn.addEventListener('click', () => {
-        if(messageRevealed) return;
-        introPanel.style.opacity = '0';
-        introPanel.style.transform = 'translateY(-12px)';
-        setTimeout(() => {
-            introPanel.classList.add('hidden-panel');
-            messagePanel.classList.remove('hidden-panel');
-            setTimeout(() => {
-                if(dynamicMsgContainer) {
-                    dynamicMsgContainer.innerHTML = mainMessageHinglish;
-                    messageWrapperDiv.style.opacity = '1';
-                    messageWrapperDiv.style.transform = 'translateY(0px)';
-                    setTimeout(() => {
-                        wholesomeFooter.style.display = 'flex';
-                        wholesomeFooter.style.justifyContent = 'center';
-                        wholesomeFooter.style.alignItems = 'center';
-                        wholesomeFooter.style.gap = '8px';
-                        wholesomeFooter.classList.add('fade-up');
-                        respectBtn.style.display = 'flex';
-                        respectBtn.style.margin = '28px auto 12px auto';
-                        respectBtn.classList.add('fade-up');
-                        setTimeout(() => {
-                            createMiniConfettiHeart();
-                        }, 200);
-                    }, 400);
-                }
-            }, 100);
-        }, 280);
-        messageRevealed = true;
-        
-        setTimeout(() => {
-            document.getElementById('mainCard')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 500);
+
+    // Mouse Glow effect
+    const cursor = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', (e) => {
+        gsap.to(cursor, { duration: 0.05, x: e.clientX, y: e.clientY });
     });
-    
-    // cute mini heart burst for extra vibes
-    function createMiniConfettiHeart() {
-        const container = document.body;
-        for(let i=0; i<18; i++) {
-            const heartSpan = document.createElement('div');
-            heartSpan.innerHTML = '❤️';
-            heartSpan.style.position = 'fixed';
-            heartSpan.style.pointerEvents = 'none';
-            heartSpan.style.left = (window.innerWidth/2 - 40 + (Math.random() * 100 - 50)) + 'px';
-            heartSpan.style.top = (window.innerHeight - 80) + 'px';
-            heartSpan.style.fontSize = (Math.random() * 16 + 12) + 'px';
-            heartSpan.style.opacity = '0.8';
-            heartSpan.style.zIndex = '999';
-            heartSpan.style.transition = 'all 1.2s ease-out';
-            heartSpan.style.transform = 'scale(0.5)';
-            document.body.appendChild(heartSpan);
-            requestAnimationFrame(() => {
-                heartSpan.style.transform = `translateY(${-100 - Math.random() * 150}px) translateX(${Math.random() * 60 - 30}px) rotate(${Math.random() * 40 - 20}deg)`;
-                heartSpan.style.opacity = '0';
-            });
-            setTimeout(() => heartSpan.remove(), 1300);
-        }
+
+    // Floating Hearts Generator
+    function startFloatingHearts() {
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = ['❤️', '💖', '💗', '💓', '🌸', '✨'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = Math.random() * 20 + 16 + 'px';
+            heart.style.animationDuration = Math.random() * 4 + 5 + 's';
+            heart.style.opacity = Math.random() * 0.6 + 0.3;
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 8000);
+        }, 600);
     }
-    
-    // Respect button : sweet confirmation with flowers & without pressure
-    respectBtn.addEventListener('click', () => {
-        const gentleNote = document.createElement('div');
-        gentleNote.innerText = '✦ tumhara sukoon sabse zyada matter karta hai ✦';
-        gentleNote.style.position = 'fixed';
-        gentleNote.style.bottom = '30%';
-        gentleNote.style.left = '50%';
-        gentleNote.style.transform = 'translateX(-50%)';
-        gentleNote.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
-        gentleNote.style.backdropFilter = 'blur(20px)';
-        gentleNote.style.padding = '12px 24px';
-        gentleNote.style.borderRadius = '60px';
-        gentleNote.style.fontWeight = '500';
-        gentleNote.style.color = '#9c6bbe';
-        gentleNote.style.zIndex = '1000';
-        gentleNote.style.fontSize = '0.95rem';
-        gentleNote.style.boxShadow = '0 6px 20px rgba(0,0,0,0.05)';
-        gentleNote.style.border = '1px solid #f0cfef';
-        gentleNote.style.letterSpacing = '0.3px';
-        document.body.appendChild(gentleNote);
-        setTimeout(() => {
-            gentleNote.style.opacity = '0';
-            setTimeout(() => gentleNote.remove(), 800);
-        }, 2300);
-        // floating 🌸 petals effect
-        for(let i=0;i<12;i++) {
-            const flowerFly = document.createElement('div');
-            flowerFly.innerHTML = '🌸';
-            flowerFly.style.position = 'fixed';
-            flowerFly.style.left = Math.random() * window.innerWidth + 'px';
-            flowerFly.style.bottom = '20px';
-            flowerFly.style.fontSize = '18px';
-            flowerFly.style.opacity = '0.7';
-            flowerFly.style.pointerEvents = 'none';
-            flowerFly.style.transition = 'all 1.5s ease-out';
-            document.body.appendChild(flowerFly);
-            requestAnimationFrame(() => {
-                flowerFly.style.transform = `translateY(-${200 + Math.random() * 200}px) translateX(${Math.random() * 80 - 40}px)`;
-                flowerFly.style.opacity = '0';
-            });
-            setTimeout(() => flowerFly.remove(), 1600);
-        }
-    });
-    
-    // ---------- Background music: Web Audio based gentle romantic sine waves (pure and offline) with toggle ----------
-    let audioCtx = null;
-    let isMusicOn = false;
-    let gainNode = null;
-    let musicLoopTimer = null;
-    
+
+    // Background Music Toggle
+    const music = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicToggleBtn');
-    const musicIcon = document.getElementById('musicIcon');
     const musicStatusSpan = document.getElementById('musicStatus');
-    
-    function initAudio() {
-        if(audioCtx) return;
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        gainNode = audioCtx.createGain();
-        gainNode.gain.value = 0.18;
-        gainNode.connect(audioCtx.destination);
-    }
-    
-    function playSoftMelody() {
-        if(!audioCtx || !isMusicOn) return;
-        const now = audioCtx.currentTime;
-        // create a gentle chord-like sequence using two oscillators for softness
-        const osc1 = audioCtx.createOscillator();
-        const gainOsc1 = audioCtx.createGain();
-        osc1.type = 'sine';
-        // romantic frequencies: 440Hz (A4) and 523.25 (C#) gentle fifth-ish
-        const freqChoices = [440, 523.25, 659.25];
-        const freq = freqChoices[Math.floor(Math.random() * freqChoices.length)];
-        osc1.frequency.value = freq;
-        gainOsc1.gain.value = 0.055;
-        gainOsc1.connect(gainNode);
-        osc1.connect(gainOsc1);
-        osc1.start();
-        
-        const osc2 = audioCtx.createOscillator();
-        const gainOsc2 = audioCtx.createGain();
-        osc2.type = 'sine';
-        osc2.frequency.value = freq * 1.25;
-        gainOsc2.gain.value = 0.035;
-        gainOsc2.connect(gainNode);
-        osc2.connect(gainOsc2);
-        osc2.start();
-        
-        // slowly fade out
-        gainOsc1.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
-        gainOsc2.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
-        osc1.stop(now + 2.3);
-        osc2.stop(now + 2.3);
-        
-        setTimeout(() => {
-            if(isMusicOn) playSoftMelody();
-        }, 3000);
-    }
-    
-    function startMusic() {
-        if(!audioCtx) {
-            initAudio();
-        }
-        if(audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume();
-        }
-        isMusicOn = true;
-        if(gainNode) gainNode.gain.value = 0.18;
-        if(musicLoopTimer) clearInterval(musicLoopTimer);
-        playSoftMelody();
-        musicLoopTimer = setInterval(() => {
-            if(isMusicOn && audioCtx && audioCtx.state === 'running') playSoftMelody();
-        }, 3300);
-    }
-    
-    function stopMusic() {
-        isMusicOn = false;
-        if(musicLoopTimer) {
-            clearInterval(musicLoopTimer);
-            musicLoopTimer = null;
-        }
-        if(gainNode) gainNode.gain.value = 0;
-    }
-    
-    musicBtn.addEventListener('click', async () => {
-        if(!audioCtx) {
-            initAudio();
-        }
-        if(audioCtx && audioCtx.state === 'suspended') {
-            await audioCtx.resume();
-        }
-        if(!isMusicOn) {
-            startMusic();
-            musicIcon.className = 'fas fa-music';
-            musicStatusSpan.innerText = 'Music on';
+    let musicPlaying = false;
+    musicBtn.addEventListener('click', () => {
+        if (musicPlaying) {
+            music.pause();
+            musicStatusSpan.innerText = 'Play';
+            musicPlaying = false;
         } else {
-            stopMusic();
-            musicIcon.className = 'fas fa-volume-mute';
-            musicStatusSpan.innerText = 'Music off';
+            music.play().catch(e => console.log('autoplay blocked, user interaction needed'));
+            musicStatusSpan.innerText = 'Mute';
+            musicPlaying = true;
         }
     });
-    
-    // first user tap to enable audio context if needed (autoplay policy ke liye)
-    document.body.addEventListener('click', function initMusicOnFirstAny() {
-        if(audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume();
+    // Try to play on first click anywhere (helps autoplay policy)
+    document.body.addEventListener('click', () => {
+        if (!musicPlaying && music.paused) {
+            music.play().then(() => {
+                musicPlaying = true;
+                musicStatusSpan.innerText = 'Mute';
+            }).catch(()=>{});
         }
     }, { once: true });
+
+    // Confession Logic with Typing Animation
+    const revealBtn = document.getElementById('revealBtn');
+    const confessionSec = document.getElementById('confessionSection');
+    const typingDiv = document.getElementById('typingText');
+    const bigLove = document.getElementById('bigLoveText');
+
+    revealBtn.addEventListener('click', () => {
+        // scroll to confession section smoothly
+        confessionSec.style.display = 'flex';
+        confessionSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        const fullMessage = "Kajal… pata nahi kab, kaise aur kyu… lekin dheere dheere tum meri life ka sabse special part ban gayi. Tumhari smile, tumhari baatein, tumhara hona… sab kuch bohot special lagta hai ❤️";
+        let i = 0;
+        typingDiv.innerHTML = '';
+        bigLove.style.display = 'none';
+        function typeWriter() {
+            if (i < fullMessage.length) {
+                typingDiv.innerHTML += fullMessage.charAt(i);
+                i++;
+                setTimeout(typeWriter, 45);
+            } else {
+                // show glowing love text
+                setTimeout(() => {
+                    bigLove.style.display = 'block';
+                    gsap.fromTo(bigLove, { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, repeat: 1, yoyo: true });
+                }, 400);
+            }
+        }
+        typeWriter();
+        // tiny extra effect: button click heart animation
+        canvasConfetti({ particleCount: 80, spread: 70, origin: { y: 0.6 }, colors: ['#ff69b4', '#ff1493'] });
+    });
+
+    // Proposal Section Buttons
+    const yesBtn = document.getElementById('yesBtn');
+    const obviouslyBtn = document.getElementById('obviouslyBtn');
+    const proposalMsgDiv = document.getElementById('proposalMessage');
+
+    function handleAcceptance() {
+        // Full screen heart explosion + confetti
+        canvasConfetti({ particleCount: 300, spread: 140, origin: { y: 0.6 }, startVelocity: 20, colors: ['#ff3366', '#ff88aa', '#ffc0cb'] });
+        canvasConfetti({ particleCount: 150, spread: 100, origin: { y: 0.3, x: 0.2 }, startVelocity: 25 });
+        canvasConfetti({ particleCount: 150, spread: 100, origin: { y: 0.3, x: 0.8 }, startVelocity: 25 });
+        
+        // Multiple heart explosions with set interval
+        for(let i=0;i<5;i++){
+            setTimeout(()=> {
+                canvasConfetti({ particleCount: 80, spread: 60, origin: { y: 0.5, x: Math.random() }, colors: ['#ff4d6d','#ffb3c6'] });
+            }, i*150);
+        }
+        
+        proposalMsgDiv.style.display = 'block';
+        proposalMsgDiv.innerHTML = "Tumne Mujhe Duniya Ka Sabse Khush Insaan Bana Diya ❤️✨";
+        proposalMsgDiv.classList.add('neon-text');
+        gsap.fromTo(proposalMsgDiv, { scale: 0.5, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 0.6, yoyo: true, repeat: 1 });
+        
+        // Also create floating hearts in background repeatedly for celebration
+        const celebrationHearts = setInterval(() => {
+            const heartDiv = document.createElement('div');
+            heartDiv.classList.add('floating-heart');
+            heartDiv.innerHTML = '❤️';
+            heartDiv.style.left = Math.random() * 100 + '%';
+            heartDiv.style.fontSize = '28px';
+            document.body.appendChild(heartDiv);
+            setTimeout(() => heartDiv.remove(), 4000);
+        }, 200);
+        setTimeout(() => clearInterval(celebrationHearts), 5000);
+        
+        // Add extra love glow and show music romantic effect
+        document.body.style.transition = "box-shadow 0.4s";
+        document.body.style.boxShadow = "inset 0 0 80px rgba(255,105,180,0.4)";
+        setTimeout(() => document.body.style.boxShadow = "", 2000);
+    }
     
-    // Extra: final touch for mobile compatibility & gentle scroll
-    window.addEventListener('resize', () => {});
-    console.log("Hinglish love message with no time reference — just respect and gentle feeling");
+    yesBtn.addEventListener('click', handleAcceptance);
+    obviouslyBtn.addEventListener('click', handleAcceptance);
+
+    // Auto-slider for quotes (smooth horizontal scroll)
+    function startAutoSlider() {
+        const slider = document.getElementById('quoteSlider');
+        let scrollAmount = 0;
+        setInterval(() => {
+            if (slider) {
+                if (scrollAmount >= slider.scrollWidth - slider.clientWidth) {
+                    scrollAmount = 0;
+                    slider.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    scrollAmount += 310;
+                    slider.scrollTo({ left: scrollAmount, behavior: 'smooth' });
+                }
+            }
+        }, 3200);
+    }
+
+    // GSAP entrance animations for each section on scroll
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('.glass-card, .timeline-card, .quote-card, h2').forEach((elem) => {
+        gsap.from(elem, {
+            scrollTrigger: {
+                trigger: elem,
+                start: "top 90%",
+                toggleActions: "play none none reverse",
+            },
+            y: 50,
+            opacity: 0,
+            duration: 0.9,
+            ease: "power2.out",
+        });
+    });
+    
+    // Smooth parallax effect for hero & more
+    gsap.fromTo("#hero .glass-card", 
+        { scale: 0.9, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 1.2, delay: 0.3, ease: "back.out(1.2)" }
+    );
+    
+    // extra cinematic timeline cards individually animated
+    const timelineCards = document.querySelectorAll('.timeline-card');
+    timelineCards.forEach((card, idx) => {
+        gsap.from(card, {
+            scrollTrigger: { trigger: card, start: "top 85%" },
+            scale: 0.8,
+            opacity: 0,
+            duration: 0.6,
+            delay: idx * 0.15,
+            ease: "elastic.out(1,0.5)"
+        });
+    });
+    
+    // Also typing effect button triggers extra glowing background
+    revealBtn.addEventListener('click', () => {
+        gsap.to("#hero .glass-card", { boxShadow: "0 0 40px #ff69b4", duration: 0.4, yoyo: true, repeat: 1 });
+    });
+    
+    // Heartbeat effect on I Love You Text but we already have heartbeat animation attached
+    
+    // Add special neon effect to yes buttons
+    const yesButtons = document.querySelectorAll('.yes-btn');
+    yesButtons.forEach(btn => {
+        btn.addEventListener('mouseenter', () => {
+            gsap.to(btn, { scale: 1.07, boxShadow: "0 0 30px #ff4d6d", duration: 0.2 });
+        });
+        btn.addEventListener('mouseleave', () => {
+            gsap.to(btn, { scale: 1, boxShadow: "0 0 15px #ff4d6d", duration: 0.2 });
+        });
+    });
+    
+    // make sure the confession section appears and also random floating particles
+    const particleInterval = setInterval(() => {
+        const particle = document.createElement('div');
+        particle.style.position = 'fixed';
+        particle.style.width = '5px';
+        particle.style.height = '5px';
+        particle.style.background = `hsl(${Math.random() * 60 + 300}, 100%, 70%)`;
+        particle.style.borderRadius = '50%';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.pointerEvents = 'none';
+        particle.style.zIndex = '2';
+        particle.style.opacity = '0.6';
+        particle.style.filter = 'blur(1px)';
+        document.body.appendChild(particle);
+        gsap.to(particle, { opacity: 0, duration: 2, onComplete: () => particle.remove() });
+    }, 400);
+    setTimeout(() => clearInterval(particleInterval), 8000); // just temporary extra spark
+    
+    // Premiere — Preloader removes after load, but also double hearts for final
+    // add custom dynamic glowing cursor effect consistent
+    document.body.style.cursor = 'none';
+    window.addEventListener('load', () => {
+        // music autoplay not forced, but user has clicked somewhere
+        // Cursor glow final setup
+        setTimeout(() => {
+            const neonElements = document.querySelectorAll('.neon-text');
+            neonElements.forEach(el => {
+                el.style.animation = 'glowPulse 2s infinite';
+            });
+        }, 200);
+    });
+    
+    // Additional dynamic style for heartbeat big text
+    const styleHeartbeat = document.createElement('style');
+    styleHeartbeat.textContent = `
+        @keyframes glowPulse {
+            0% { text-shadow: 0 0 5px #ff69b4; }
+            50% { text-shadow: 0 0 25px #ff1493, 0 0 10px #ffb6c1; }
+            100% { text-shadow: 0 0 5px #ff69b4; }
+        }
+        .neon-text {
+            animation: glowPulse 2.5s infinite;
+        }
+        .timeline-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255,105,180,0.3);
+            transition: 0.2s;
+            border-left-width: 8px;
+        }
+    `;
+    document.head.appendChild(styleHeartbeat);
+    
+    // Final note: mobile friendly slider scroll manual also okay
+    // ensure timeline section responsive visible fix
+    // implement if mobile check smoothness
+    if (window.innerWidth < 768) {
+        const quoteSlider = document.getElementById('quoteSlider');
+        if(quoteSlider) quoteSlider.style.overflowX = 'auto';
+    }
+    
+    // make the floating hearts generator more beautiful
+    function addRandomHeartStorm(){
+        for(let i=0;i<30;i++){
+            setTimeout(()=> {
+                const h = document.createElement('div');
+                h.classList.add('floating-heart');
+                h.innerHTML = '💖';
+                h.style.left = Math.random() * 100 + '%';
+                h.style.animationDuration = Math.random() * 3 + 3 + 's';
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 4500);
+            }, i * 200);
+        }
+    }
+    // Trigger optional storm on proposal (in proposal message already, but extra)
+    window.handleAcceptance = handleAcceptance;
+    
+    console.log("Kajal, you're the magic 💫");
 </script>
 </body>
 </html>
